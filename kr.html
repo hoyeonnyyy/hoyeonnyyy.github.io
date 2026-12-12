@@ -6,7 +6,7 @@
     <title>김호연</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon-tools.svg">
     <link rel="shortcut icon" href="./favicon-tools.svg">
-    <link rel="stylesheet" href="./kr_style.css?v=project-summary">
+    <link rel="stylesheet" href="./kr_style.css?v=enterprise-projects">
     <script>
         window.tailwind = {
             config: {
@@ -53,8 +53,12 @@
             <button class="dot" type="button" data-index="2" aria-label="3번 슬라이드"></button>
             <button class="dot" type="button" data-index="3" aria-label="4번 슬라이드"></button>
             <button class="dot" type="button" data-index="4" aria-label="5번 슬라이드"></button>
+            <button class="dot" type="button" data-index="5" aria-label="6번 슬라이드"></button>
+            <button class="dot" type="button" data-index="6" aria-label="7번 슬라이드"></button>
+            <button class="dot" type="button" data-index="7" aria-label="8번 슬라이드"></button>
+            <button class="dot" type="button" data-index="8" aria-label="9번 슬라이드"></button>
         </div>
-        <div class="slide-counter" id="slideCounter">01 / 05</div>
+        <div class="slide-counter" id="slideCounter">01 / 09</div>
     </div>
 
     <main class="deck-shell" id="deckShell">
@@ -133,8 +137,185 @@
                 </div>
             </section>
 
-            <section class="slide" data-slide-title="Project 1">
+            <section class="slide enterprise-project" data-slide-title="Enterprise Project 1" aria-labelledby="enterpriseProject1">
                 <div class="slide-no">02</div>
+                <div class="slide-inner project-layout">
+                    <div class="project-main reveal">
+                        <p class="eyebrow">기업 프로젝트 1</p>
+                        <h2 class="hero-title" id="enterpriseProject1">골프 AI 피팅 에이전트</h2>
+                        <p class="project-affiliation">골프존</p>
+                        <p class="project-body">샷 데이터와 규칙 기반 추천으로 클럽 후보를 고르고, 로컬 에이전트 3개가 피팅 근거를 설명</p>
+                        <div class="project-visual-wrap">
+                            <ol class="project-flow" aria-label="처리 흐름">
+                                <li>프로필·샷 데이터</li>
+                                <li>GBTI·클럽 후보 선정</li>
+                                <li>병렬 해석·후속 상담</li>
+                            </ol>
+                        </div>
+                        <p class="project-result">
+                            <strong>검증 결과</strong>
+                            병렬 피팅 19.2초 · 에이전트별 처리 시간 합계 49.4초<br>
+                            LLM 검수 240건 중 Good 239건, Fine 1건
+                        </p>
+                    </div>
+                    <div class="project-side reveal">
+                        <h3>문제 정의</h3>
+                        <ul class="project-bullet-list">
+                            <li>클라우드 중심 피팅은 호출 비용과 대기 시간이 컸고, 클럽이 어떤 기준으로 선정됐는지 추적하기 어려웠습니다.</li>
+                        </ul>
+                        <h3>해결 전략</h3>
+                        <ul class="project-bullet-list">
+                            <li>고객 프로필과 최근 실측 샷 데이터를 입력받아 규칙 기반으로 15개 GBTI 유형을 판별하고, 로프트·방향성·샤프트 무게와 상품 리뷰를 바탕으로 클럽 DB에서 후보를 선정했습니다.</li>
+                            <li>Gemma 4 12B를 공유하는 샷 분석·드라이버·아이언 에이전트를 병렬로 실행했습니다. 후속 상담 에이전트는 피팅 결과와 대화 이력을 이어받습니다.</li>
+                        </ul>
+                        <h3>개발·배포 환경</h3>
+                        <ul class="project-bullet-list">
+                            <li>Python 백엔드와 Streamlit UI를 연결하고, 사내 NVIDIA DGX Spark에서 vLLM으로 Gemma 4 12B를 서빙했습니다.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="pill">Rule-Based Ranking</span>
+                            <span class="pill">Multi-Agent</span>
+                            <span class="pill">vLLM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide enterprise-project" data-slide-title="Enterprise Project 2" aria-labelledby="enterpriseProject2">
+                <div class="slide-no">03</div>
+                <div class="slide-inner project-layout">
+                    <div class="project-main reveal">
+                        <p class="eyebrow">기업 프로젝트 2</p>
+                        <h2 class="hero-title" id="enterpriseProject2">골프 프로 AI 음성 코치</h2>
+                        <p class="project-affiliation">골프존</p>
+                        <p class="project-body">프로 레슨을 코칭 지식·말투·목소리로 가공해, 음성 질문에 실제 레슨 내용으로 답하는 코치 구현</p>
+                        <div class="project-visual-wrap">
+                            <ol class="project-flow" aria-label="처리 흐름">
+                                <li>Whisper·용어 교정</li>
+                                <li>코칭 카드 RAG</li>
+                                <li>LoRA 답변·음성 합성</li>
+                            </ol>
+                        </div>
+                        <p class="project-result">
+                            <strong>검증 결과</strong>
+                            검색 Top-3 정확도 60% → 88%<br>
+                            LLM 답변 품질 점수 0.33 → 0.81
+                        </p>
+                    </div>
+                    <div class="project-side reveal">
+                        <h3>문제 정의</h3>
+                        <ul class="project-bullet-list">
+                            <li>골프 용어의 전사 오류는 검색 결과까지 흔들고, 일반적인 답변만으로는 프로가 실제로 가르친 드릴이나 말투를 전달하기 어려웠습니다.</li>
+                        </ul>
+                        <h3>해결 전략</h3>
+                        <ul class="project-bullet-list">
+                            <li>레슨 영상 141편을 전사하고 발화 경계를 검수해 코칭 카드 89장, 말투 학습용 질의응답 141쌍, 음성 합성용 음성·텍스트 1,308쌍을 구축했습니다.</li>
+                            <li>Whisper 전사를 169개 골프 용어 사전으로 교정합니다. RAG는 Gemini 임베딩으로 후보 카드 20장을 찾고 Gemini Flash로 3장을 재선별합니다.</li>
+                            <li>Gemma 4 LoRA가 카드에 근거해 프로의 어투로 답변하고, GPT-SoVITS가 프로 음성으로 합성합니다.</li>
+                        </ul>
+                        <h3>개발·배포 환경</h3>
+                        <ul class="project-bullet-list">
+                            <li>FastAPI로 음성 UI와 코칭 서버를 연동했습니다. STT·답변 생성·TTS는 사내 DGX Spark에서, 임베딩 검색과 재선별은 Vertex AI를 연동해 처리했습니다.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="pill">Coaching Card RAG</span>
+                            <span class="pill">LoRA</span>
+                            <span class="pill">GPT-SoVITS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide enterprise-project" data-slide-title="Enterprise Project 3" aria-labelledby="enterpriseProject3">
+                <div class="slide-no">04</div>
+                <div class="slide-inner project-layout">
+                    <div class="project-main reveal">
+                        <p class="eyebrow">기업 프로젝트 3</p>
+                        <h2 class="hero-title" id="enterpriseProject3">AI 라운드 리포트</h2>
+                        <p class="project-affiliation">골프존</p>
+                        <p class="project-body">라운드 데이터를 캐디 ‘수아’의 피드백과 연결하고, 화면에서는 검수된 문장만 조회하는 방식으로 구현</p>
+                        <div class="project-visual-wrap">
+                            <ol class="project-flow" aria-label="처리 흐름">
+                                <li>라운드·유저 데이터</li>
+                                <li>조합 코드·문장 조회</li>
+                                <li>수치 대입·UI 표시</li>
+                            </ol>
+                        </div>
+                        <p class="project-result">
+                            <strong>검증 결과</strong>
+                            최종 문장 전수 검수에서 Good 99.3%<br>
+                            샘플 1,500라운드의 1~5번 영역에서 멘트 누락·내용 불일치 0건
+                        </p>
+                    </div>
+                    <div class="project-side reveal">
+                        <h3>문제 정의</h3>
+                        <ul class="project-bullet-list">
+                            <li>플레이어마다 스윙, 스코어, 탄착 패턴이 달라 고정 문구로는 개인화가 어렵고, 화면을 열 때마다 문장을 생성하면 대기 시간과 품질 편차가 생깁니다.</li>
+                        </ul>
+                        <h3>해결 전략</h3>
+                        <ul class="project-bullet-list">
+                            <li>라운드 기록·플레이 성향·스윙 변화·에이밍·탄착군·코스 태그를 조합 코드로 매핑했습니다. 6개 영역에 18,795개 조합과 93,981문장(기본 문구 포함)을 구축했습니다.</li>
+                            <li>오프라인에서 후보 문장을 생성하고 형식 필터와 Gemini Flash 검수를 거쳤습니다. 표시 시에는 조합별 후보에서 한 문장을 고르고 실제 수치를 넣으며, 값이 없으면 기본 문구를 사용합니다.</li>
+                        </ul>
+                        <h3>개발·배포 환경</h3>
+                        <ul class="project-bullet-list">
+                            <li>문장 생성·검수는 오프라인 배치로 처리하고, 라운드 리포트 UI는 사전 검수한 문장 파일을 조회합니다.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="pill">Offline Generation</span>
+                            <span class="pill">Gemini Flash</span>
+                            <span class="pill">Template Selection</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide enterprise-project" data-slide-title="Enterprise Project 4" aria-labelledby="enterpriseProject4">
+                <div class="slide-no">05</div>
+                <div class="slide-inner project-layout">
+                    <div class="project-main reveal">
+                        <p class="eyebrow">기업 프로젝트 4</p>
+                        <h2 class="hero-title" id="enterpriseProject4">Ticket-to-Code QA 자동화 에이전트</h2>
+                        <p class="project-affiliation">골프존</p>
+                        <p class="project-body">사내 QA 티켓을 받아 코드 조사, 승인된 수정, 재현 검증, GitLab 반영까지 연결하는 로컬 에이전트 PoC</p>
+                        <div class="project-visual-wrap">
+                            <ol class="project-flow" aria-label="처리 흐름">
+                                <li>티켓·코드 분석</li>
+                                <li>계획 승인·격리 수정</li>
+                                <li>재현 검증·새 브랜치</li>
+                            </ol>
+                        </div>
+                        <p class="project-result">
+                            <strong>검증 결과</strong>
+                            실제 C++ 이슈에서 분석부터 재현 검증·새 브랜치 반영까지 완료<br>
+                            실제 티켓 처리 시간 비교 48분 → 14분
+                        </p>
+                    </div>
+                    <div class="project-side reveal">
+                        <h3>문제 정의</h3>
+                        <ul class="project-bullet-list">
+                            <li>QA 이슈마다 관련 저장소를 찾고 버그를 재현한 뒤 수정 결과를 검증해야 했습니다. 사내 코드를 외부로 보내지 않으면서 이 반복 작업을 줄이고자 했습니다.</li>
+                        </ul>
+                        <h3>해결 전략</h3>
+                        <ul class="project-bullet-list">
+                            <li>티켓과 저장소의 로컬 사본, 코드 요약을 연결해 관련 프로젝트와 담당자를 찾습니다. Qwen3.6-35B-A3B 에이전트가 원인을 조사하고 수정 계획을 제안합니다.</li>
+                            <li>승인 후 티켓별 Docker 작업공간에서만 수정하고, 같은 재현 테스트가 수정 전에는 실패하고 수정 후에는 통과하는지 확인합니다. 결과 리포트를 검토한 뒤 승인하면 GitLab 새 브랜치에 반영합니다.</li>
+                        </ul>
+                        <h3>개발·배포 환경</h3>
+                        <ul class="project-bullet-list">
+                            <li>React UI, FastAPI, SQLite를 연결하고 사내 NVIDIA DGX Spark에서 vLLM으로 추론을 서빙했습니다. 정식 Windows 빌드 실행기 연동은 후속 과제입니다.</li>
+                        </ul>
+                        <div class="tag-row">
+                            <span class="pill">Human-in-the-Loop</span>
+                            <span class="pill">Docker Sandbox</span>
+                            <span class="pill">GitLab</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide" data-slide-title="Project 1">
+                <div class="slide-no">06</div>
                 <div class="slide-inner project-layout">
                     <div class="project-main reveal">
                         <p class="eyebrow">연구 프로젝트 1</p>
@@ -167,7 +348,7 @@
             </section>
 
             <section class="slide" data-slide-title="Project 2">
-                <div class="slide-no">03</div>
+                <div class="slide-no">07</div>
                 <div class="slide-inner project-layout">
                     <div class="project-main reveal">
                         <p class="eyebrow">연구 프로젝트 2</p>
@@ -198,7 +379,7 @@
             </section>
 
             <section class="slide" data-slide-title="Project 3">
-                <div class="slide-no">04</div>
+                <div class="slide-no">08</div>
                 <div class="slide-inner project-layout">
                     <div class="project-main reveal">
                         <p class="eyebrow">연구 프로젝트 3</p>
@@ -230,7 +411,7 @@
             </section>
 
             <section class="slide" data-slide-title="Project Summary" aria-label="연구 프로젝트 4 및 실무 프로젝트 1·2">
-                <div class="slide-no">05</div>
+                <div class="slide-no">09</div>
                 <div class="slide-inner project-summary-layout">
                     <div class="panel project-summary reveal">
                         <article class="project-summary-item">
