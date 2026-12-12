@@ -10,7 +10,6 @@
     var horizontalTween = null;
     // Touch devices use one continuous vertical document.
     var mobileQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
-    var compactQuery = window.matchMedia("(max-width: 1200px)");
     var activeIndex = 0;
     var verticalLayout = false;
     var progressFramePending = false;
@@ -51,7 +50,6 @@
         fitFramePending = true;
         window.requestAnimationFrame(function () {
             fitFramePending = false;
-            alignTimelineHonors();
             fitDesktopSlides();
         });
     }
@@ -63,44 +61,6 @@
 
     function clamp(value, min, max) {
         return Math.min(Math.max(value, min), max);
-    }
-
-    function alignTimelineHonors() {
-        var grid = document.querySelector(".slide-3 .timeline-grid");
-
-        if (!grid) {
-            return;
-        }
-
-        var cards = Array.prototype.slice.call(grid.querySelectorAll(".timeline-card"));
-        var notes = Array.prototype.slice.call(grid.querySelectorAll(".timeline-note"));
-
-        if (compactQuery.matches) {
-            notes.forEach(function (note) {
-                note.style.removeProperty("left");
-            });
-            return;
-        }
-
-        if (cards.length < 4 || notes.length < 3) {
-            return;
-        }
-
-        [[0, 1], [1, 2], [2, 3]].forEach(function (pair, i) {
-            var leftCard = cards[pair[0]];
-            var rightCard = cards[pair[1]];
-            var note = notes[i];
-
-            if (!leftCard || !rightCard || !note) {
-                return;
-            }
-
-            var leftCenter = leftCard.offsetLeft + leftCard.offsetWidth / 2;
-            var rightCenter = rightCard.offsetLeft + rightCard.offsetWidth / 2;
-            var midpoint = (leftCenter + rightCenter) / 2;
-
-            note.style.left = midpoint + "px";
-        });
     }
 
     function toSentenceList(text) {
@@ -371,7 +331,6 @@
         document.body.classList.toggle("fitted-deck", !verticalLayout);
 
         setViewportUnit();
-        alignTimelineHonors();
         fitDesktopSlides();
         if (verticalLayout) {
             window.scrollTo(0, slides[index].getBoundingClientRect().top + window.scrollY);
@@ -388,7 +347,6 @@
     function init() {
         setViewportUnit();
         bulletizeProjectDetails();
-        alignTimelineHonors();
         setActiveSlide(0);
         updateProgress(0);
         bindDotEvents();
