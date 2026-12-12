@@ -498,6 +498,47 @@ body {
     color: var(--accent);
 }
 
+.project-summary-layout {
+    align-content: center;
+}
+
+.project-summary {
+    max-width: 1120px;
+    margin: 0 auto;
+    word-break: keep-all;
+}
+
+.project-summary-item + .project-summary-item {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-summary-item .eyebrow {
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+}
+
+.project-summary-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-bottom: 8px;
+}
+
+.project-summary-heading h2 {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.3;
+}
+
+.project-summary-heading .project-affiliation {
+    margin: 0;
+    font-size: 0.88rem;
+}
+
+
 .tag-row {
     margin-top: 16px;
     display: flex;
